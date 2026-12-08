@@ -10,18 +10,19 @@
       }
     },
     {
-      "LogName": "Deliver Mail on Day 1",
-      "Action": "TriggerActions",
-      "Entries": [
-        {
+      "LogName": "Deliver Mail When Stepping Outside",
+      "Action": "EditData",
+      "Target": "Data/TriggerActions",
+      "Entries": {
+        "YourName.StarterStardropTea_SendMail": {
           "Id": "YourName.StarterStardropTea_SendMail",
-          "Trigger": "DayStarted",
-          "Condition": "PLAYER_HAS_MAIL Current YourName.StarterStardropTea_Welcome Any, !PLAYER_HAS_MAIL Current YourName.StarterStardropTea_Welcome Received",
+          "Trigger": "LocationChanged",
+          "Condition": "LOCATION_NAME Target Farm, !PLAYER_HAS_MAIL Current YourName.StarterStardropTea_Welcome Any",
           "Actions": [
             "AddMail Current YourName.StarterStardropTea_Welcome"
           ]
         }
-      ]
+      }
     }
   ]
 }
