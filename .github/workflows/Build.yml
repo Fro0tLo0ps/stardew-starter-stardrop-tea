@@ -1,0 +1,37 @@
+name: Build & Package Starter Stardrop Tea
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Organize & Validate Mod Files
+        run: |
+          mkdir -p "[CP] StarterStardropTea"
+          MANIFEST=$(find . -maxdepth 3 -name "manifest.json" | head -n 1)
+          CONTENT=$(find . -maxdepth 3 -name "content.json" | head -n 1)
+          if [ -z "$MANIFEST" ] || [ -z "$CONTENT" ]; then
+            echo "Error: manifest.json or content.json not found!"
+            exit 1
+          fi
+          [ "$MANIFEST" != "./[CP] StarterStardropTea/manifest.json" ] && cp "$MANIFEST" "[CP] StarterStardropTea/manifest.json"
+          [ "$CONTENT" != "./[CP] StarterStardropTea/content.json" ] && cp "$CONTENT" "[CP] StarterStardropTea/content.json"
+          python3 -m json.tool "[CP] StarterStardropTea/manifest.json" > /dev/null
+          python3 -m json.tool "[CP] StarterStardropTea/content.json" > /dev/null
+
+      - name: Package mod into ZIP
+        run: |
+          zip -r "CP_StarterStardropTea.zip" "[CP] StarterStardropTea"
+
+      - name: Upload Mod ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: StarterStardropTea-Android-Mod
+          path: CP_StarterStardropTea.zip
