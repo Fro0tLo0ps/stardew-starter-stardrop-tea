@@ -1,0 +1,27 @@
+{
+  "Format": "2.8.0",
+  "Changes": [
+    {
+      "LogName": "Add Starter Stardrop Tea Mail",
+      "Action": "EditData",
+      "Target": "Data/Mail",
+      "Entries": {
+        "YourName.StarterStardropTea_Welcome": "Welcome to Pelican Town, @!^Here is a special gift to help you get settled in.^%item id (O)StardropTea 150 %%[#]Starter Gift: Stardrop Tea"
+      }
+    },
+    {
+      "LogName": "Deliver Mail on Day 1",
+      "Action": "TriggerActions",
+      "Entries": [
+        {
+          "Id": "YourName.StarterStardropTea_SendMail",
+          "Trigger": "DayStarted",
+          "Condition": "PLAYER_HAS_MAIL Current YourName.StarterStardropTea_Welcome Any, !PLAYER_HAS_MAIL Current YourName.StarterStardropTea_Welcome Received",
+          "Actions": [
+            "AddMail Current YourName.StarterStardropTea_Welcome"
+          ]
+        }
+      ]
+    }
+  ]
+}
