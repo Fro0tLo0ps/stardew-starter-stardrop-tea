@@ -1,0 +1,10 @@
+{
+  "Name": "Starter Stardrop Tea",
+  "Author": "Fro0tLo0ps",
+  "Version": "1.0.0",
+  "Description": "Delivers a stack of 150 Stardrop Tea to your mailbox at the very start of the game.",
+  "UniqueID": "YourName.StarterStardropTea",
+  "ContentPackFor": {
+    "UniqueID": "Pathoschild.ContentPatcher"
+  }
+}
